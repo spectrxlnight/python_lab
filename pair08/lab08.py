@@ -4,7 +4,6 @@ def task1():
         first = float(input("A: "))
         second = float(input("B: "))
         operation = input("Операція: ").strip()
-
         if operation == "+":
             result = first + second
         elif operation == "-":
@@ -15,7 +14,6 @@ def task1():
             result = first / second
         else:
             raise ValueError("невідома операція.")
-
         print("Результат:", result)
     except ZeroDivisionError:
         print("Помилка: на нуль ділити не можна.")
@@ -25,8 +23,6 @@ def task1():
         else:
             print("Помилка: потрібно ввести числа.")
     print()
-
-
 def input_grade():
     while True:
         try:
@@ -39,6 +35,7 @@ def input_grade():
                 print("Помилка:", error)
             else:
                 print("Помилка: потрібно ввести ціле число.")
+
 
 
 def task2():
@@ -57,7 +54,6 @@ def task3():
         "англійська мова": 12,
         "інформатика": 11,
     }
-
     try:
         choice = int(input("1 - учень, 2 - предмет: "))
         if choice == 1:
@@ -77,12 +73,9 @@ def task3():
     except KeyError:
         print("Помилка: предмета з такою назвою немає.")
     print()
-
-
 def read_students(filename):
     records = []
     skipped = 0
-
     try:
         with open(filename, "r", encoding="utf-8") as file:
             for number, line in enumerate(file, start=1):
@@ -91,19 +84,15 @@ def read_students(filename):
                     fields = original.split(";")
                     if len(fields) != 3:
                         raise ValueError("неправильна кількість полів")
-
                     surname, name, score_text = [field.strip() for field in fields]
                     if not surname or not name or not score_text:
                         raise ValueError("не всі поля заповнені")
-
                     try:
                         score = int(score_text)
                     except ValueError:
                         raise ValueError("бал не є цілим числом")
-
                     if score < 0 or score > 100:
                         raise ValueError("бал поза діапазоном")
-
                     records.append((surname, name, score))
                 except ValueError as error:
                     skipped += 1
@@ -111,10 +100,7 @@ def read_students(filename):
     except FileNotFoundError:
         print(f"Помилка: файл {filename} не знайдено.")
         return None, 0
-
     return records, skipped
-
-
 def write_report(filename, records):
     records.sort(key=lambda student: student[2], reverse=True)
     with open(filename, "w", encoding="utf-8") as file:
@@ -128,14 +114,11 @@ def task4():
     if records is None:
         print()
         return
-
     write_report("report.txt", records)
     print("Правильних записів:", len(records))
     print("Пропущено:", skipped)
     print("Створено report.txt")
     print()
-
-
 if __name__ == "__main__":
     task1()
     task2()
