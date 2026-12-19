@@ -1,69 +1,52 @@
 import os
-
-
 class Person:
     def __init__(self, name):
         self.name = name
-
     def info(self):
         return f"Ім'я: {self.name}"
-
-
 class Student(Person):
     def __init__(self, name, group):
         super().__init__(name)
         self.group = group
         self.grades = []
-
     def info(self):
         return f"Учень: {self.name}, група: {self.group}"
-
     def add_grade(self, grade):
         if 1 <= grade <= 12:
             self.grades.append(grade)
             return True
         return False
-
     def average(self):
         if len(self.grades) == 0:
             return 0
         return sum(self.grades) / len(self.grades)
-
-
 class Teacher(Person):
     def __init__(self, name, subject):
         super().__init__(name)
         self.subject = subject
-
     def info(self):
         return f"Викладач: {self.name}, предмет: {self.subject}"
-
-
 class Course:
     def __init__(self, title, teacher):
         self.title = title
         self.teacher = teacher
         self.students = []
-
     def add_student(self, student):
         if self.find_student(student.name):
             return False
         self.students.append(student)
         return True
-
     def remove_student(self, name):
         student = self.find_student(name)
         if student is None:
             return False
         self.students.remove(student)
         return True
-
     def find_student(self, name):
         for student in self.students:
             if student.name.lower() == name.lower():
                 return student
         return None
-
     def show_students(self):
         print(f"Курс: {self.title}")
         print(self.teacher.info())
@@ -73,7 +56,6 @@ class Course:
             return
         for number, student in enumerate(self.students, start=1):
             print(f"{number}. {student.info()}")
-
     def add_grade_to_student(self, name, grade):
         student = self.find_student(name)
         if student is None:
@@ -81,7 +63,6 @@ class Course:
         if not student.add_grade(grade):
             return False, "Оцінка повинна бути від 1 до 12."
         return True, "Оцінку додано."
-
     def show_rating(self):
         if len(self.students) == 0:
             print("Рейтинг порожній.")
@@ -92,7 +73,7 @@ class Course:
             print(f"{number}. {student.name} — {student.average():.2f}")
 
 
-# Завдання 1
+
 def task1():
     first = Student("Anna Ivanenko", "IT-10")
     second = Student("Ivan Petrenko", "IT-11")
@@ -100,7 +81,7 @@ def task1():
     print(second.info())
 
 
-# Завдання 2
+
 def task2():
     people = [
         Person("Ivan Komarov"),
@@ -112,7 +93,7 @@ def task2():
         print(person.info())
 
 
-# Завдання 3
+
 def task3():
     teacher = Teacher("Olena Kovalenko", "Python")
     course = Course("Python", teacher)
@@ -123,11 +104,7 @@ def task3():
     course.add_student(Student("Anna Ivanenko", "IT-10"))
     course.remove_student("Maksym Bondar")
     course.show_students()
-
-
 FILE_NAME = os.path.join(os.path.dirname(__file__), "course_data.txt")
-
-
 def save_course(course):
     try:
         with open(FILE_NAME, "w", encoding="utf-8") as file:
@@ -137,8 +114,6 @@ def save_course(course):
         print("Дані збережено.")
     except OSError as error:
         print(f"Помилка збереження: {error}")
-
-
 def load_course(course):
     try:
         with open(FILE_NAME, "r", encoding="utf-8") as file:
@@ -160,12 +135,11 @@ def load_course(course):
         print(f"Помилка читання файла: {error}")
 
 
-# Завдання 4
+
 def menu():
     teacher = Teacher("Olena Kovalenko", "Python")
     course = Course("Python", teacher)
     load_course(course)
-
     while True:
         print("\n1 - Показати курс")
         print("2 - Додати студента")
@@ -176,7 +150,6 @@ def menu():
         print("7 - Зберегти дані")
         print("0 - Вихід")
         choice = input("Ваш вибір: ")
-
         if choice == "1":
             course.show_students()
         elif choice == "2":
@@ -219,8 +192,6 @@ def menu():
             break
         else:
             print("Невідомий пункт меню.")
-
-
 if __name__ == "__main__":
     print("--- Завдання 1 ---")
     task1()
